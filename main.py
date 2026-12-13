@@ -22,8 +22,22 @@ class Pomodoro:
         self.time_left = 25 * 60
         self.count = 0
 
-
+        #self.setup_gui()
+        #self.update_current_time()
 
         self.timer = tk.Label(self.root, text="")
+
+    def setup_gui(self):
+        title_label = tk.Label(self.root, text="pomodoro")
+        title_label.pack(pady = 10)
+
+        self.curent_time= tk.Label(self.root, text="")
+        self.curent_time.pack(pady = 10)
+
+        self.timer_label = tk.Label(self.root, text="25:00")
+        self.timer_label.pack(pady = 10)
+
+        self.count_label = tk.Label(self.root, text="Sessions: 0")
+        self.count_label.pack()
 
 
