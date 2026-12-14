@@ -1,7 +1,8 @@
 import tkinter as tk
+import time
+from tkinter import messagebox
 
 window = tk.Tk()
-window.mainloop()
 
 class Pomodoro:
     def __init__(self, root):
@@ -22,8 +23,8 @@ class Pomodoro:
         self.time_left = 25 * 60
         self.count = 0
 
-        #self.setup_gui()
-        #self.update_current_time()
+        self.setup_gui()
+        self.update_current_time()
 
         self.timer = tk.Label(self.root, text="")
 
@@ -75,3 +76,24 @@ class Pomodoro:
 
                 self.timer -= 1
                 self.root.after(1000, countdown)
+
+            elif self.timer_running and self.time_left == 0:
+                self.timer_label.config(text="Done!", fg="green")
+                self.start_button.config(state="normal")
+                self.stop_button.config(state="disabled")
+                self.timer_running = False
+
+                messagebox.showinfo("Complete!", "take a break!")
+
+                self.time_left = 25*60
+                self.timer_label.config(text="25:00", fg = "red")
+
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    pomodoro = Pomodoro(window)
+    root.mainloop()
+
+
+
