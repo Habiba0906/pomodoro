@@ -31,8 +31,8 @@ class Pomodoro:
         title_label = tk.Label(self.root, text="pomodoro")
         title_label.pack(pady = 10)
 
-        self.curent_time= tk.Label(self.root, text="")
-        self.curent_time.pack(pady = 10)
+        self.current_time= tk.Label(self.root, text="")
+        self.current_time.pack(pady = 10)
 
         self.timer_label = tk.Label(self.root, text="25:00")
         self.timer_label.pack(pady = 10)
@@ -48,4 +48,10 @@ class Pomodoro:
 
         self.stop_button = tk.button(button_frame, text = "Stop", bg = "red", fg = "white", command = self.stop_timer)
         self.stop_button.pack()
+
+        def update_current_time(self):
+            current_time = time.strftime("%H:%M:%S")
+            self.current_time.config(text="current_time")
+            self.root.after(1000, update_current_time)
+
 
