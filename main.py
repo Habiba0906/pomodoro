@@ -54,4 +54,14 @@ class Pomodoro:
             self.current_time.config(text="current_time")
             self.root.after(1000, update_current_time)
 
+        def start_timer(self):
+            self.timer_running = True
+            self.start_button.config(state="disabled")
+            self.stop_button.config(state="normal")
+            self.countdown()
 
+        def stop_timer(self):
+            pass
+
+        def countdown():
+            pass
