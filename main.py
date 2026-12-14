@@ -68,4 +68,10 @@ class Pomodoro:
             self.stop_button.config(state = "disabled")
 
         def countdown():
-            pass
+            if self.timer_running and self.time_left > 0:
+                minutes, seconds = divmod(int(self.time_left), 60)
+                time_display = f"{minutes:02d}:{seconds:02d}"
+                self.timer_label.config(text=time_display)
+
+                self.timer -= 1
+                self.root.after(1000, countdown)
