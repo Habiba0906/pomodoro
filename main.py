@@ -40,4 +40,12 @@ class Pomodoro:
         self.count_label = tk.Label(self.root, text="Sessions: 0")
         self.count_label.pack()
 
+        button_frame = tk.Frame(self.root)
+        button_frame.pack(pady = 15)
+
+        self.start_button = tk.Button(button_frame, text = "Start", bg = "green", fg= "white", command= self.start_timer)
+        self.start_button.pack()
+
+        self.stop_button = tk.button(button_frame, text = "Stop", bg = "red", fg = "white", command = self.stop_timer)
+        self.stop_button.pack()
 
