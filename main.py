@@ -61,7 +61,11 @@ class Pomodoro:
             self.countdown()
 
         def stop_timer(self):
-            pass
+            self.timer_running = False
+            self.time_left = 25*60
+            self.timer.config(text = "25:00")
+            self.start_button.config(state = "normal")
+            self.stop_button.config(state = "disabled")
 
         def countdown():
             pass
